@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interaktywny Flipbook</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: sans-serif;
+        }
+
+        .container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .stf__wrapper {
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .page {
+            background-color: white;
+            padding: 0;
+            overflow: hidden;
+            border-right: 1px solid #ddd;
+            position: relative; /* Ważne dla pozycjonowania napisu */
+        }
+
+        .page img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* STYL DLA NAPISU "KLIKNIJ" */
+        .click-hint {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 1.2rem;
+            pointer-events: none; /* Kliknięcie przenika przez napis na stronę */
+            z-index: 100;
+            animation: pulse 2s infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .hand-icon {
+            font-size: 2rem;
+        }
+
+        /* Animacja pulsowania */
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.9; }
+            50% { transform: translate(-50%, -50%) scale(1.05); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 0.9; }
+        }
+        
+        .controls {
+            position: absolute;
+            bottom: 20px;
+            z-index: 10;
+            background: rgba(0,0,0,0.6);
+            padding: 10px 20px;
+            border-radius: 30px;
+            color: white;
+        }
+        
+        .btn {
+            background: #fff;
+            border: none;
+            padding: 5px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 0 5px;
+        }
+        .btn:hover { background: #eee; }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="flipbook">
+            
+            <div class="page">
+                <div class="click-hint">
+                    <div class="hand-icon">👆</div>
+                    Kliknij, by otworzyć
+                </div>
+                <img src="pages/page_1.jpg" loading="lazy" />
+            </div>
+            <div class="page"><img src="pages/page_2.jpg" loading="lazy" /></div><div class="page"><img src="pages/page_3.jpg" loading="lazy" /></div><div class="page"><img src="pages/page_4.jpg" loading="lazy" /></div><div class="page"><img src="pages/page_5.jpg" loading="lazy" /></div><div class="page"><img src="pages/page_6.jpg" loading="lazy" /></div><div class="page"><img src="pages/page_7.jpg" loading="lazy" /></div><div class="page"><img src="pages/page_8.jpg" loading="lazy" /></div><div class="page"><img src="pages/page_9.jpg" loading="lazy" /></div><div class="page"><img src="pages/page_10.jpg" loading="lazy" /></div><div class="page"><img src="pages/page_11.jpg" loading="lazy" /></div><div class="page"><img src="pages/page_12.jpg" loading="lazy" /></div><div class="page"><img src="pages/page_13.jpg" loading="lazy" /></div><div class="page"><img src="pages/page_14.jpg" loading="lazy" /></div><div class="page"><img src="pages/page_15.jpg" loading="lazy" /></div><div class="page"><img src="pages/page_16.jpg" loading="lazy" /></div><div class="page"><img src="pages/page_17.jpg" loading="lazy" /></div><div class="page"><img src="pages/page_18.jpg" loading="lazy" /></div><div class="page"><img src="pages/page_19.jpg" loading="lazy" /></div><div class="page"><img src="pages/page_20.jpg" loading="lazy" /></div><div class="page"><img src="pages/page_21.jpg" loading="lazy" /></div><div class="page"><img src="pages/page_22.jpg" loading="lazy" /></div><div class="page"><img src="pages/page_23.jpg" loading="lazy" /></div><div class="page"><img src="pages/page_24.jpg" loading="lazy" /></div><div class="page"><img src="pages/page_25.jpg" loading="lazy" /></div><div class="page"><img src="pages/page_26.jpg" loading="lazy" /></div><div class="page"><img src="pages/page_27.jpg" loading="lazy" /></div><div class="page"><img src="pages/page_28.jpg" loading="lazy" /></div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="btn" id="prevBtn">Poprzednia</button>
+        <span id="pageInfo">Strona 1 z 28</span>
+        <button class="btn" id="nextBtn">Następna</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const pageFlip = new St.PageFlip(document.getElementById('flipbook'), {
+                width: 500,
+                height: 700,
+                size: "stretch",
+                minWidth: 300,
+                maxWidth: 1000,
+                minHeight: 400,
+                maxHeight: 1400,
+                showCover: true,
+                maxShadowOpacity: 0.5
+            });
+
+            const pages = document.querySelectorAll('.page');
+            pageFlip.loadFromHTML(pages);
+
+            document.querySelector("#prevBtn").addEventListener("click", () => {
+                pageFlip.flipPrev();
+            });
+
+            document.querySelector("#nextBtn").addEventListener("click", () => {
+                pageFlip.flipNext();
+            });
+
+            pageFlip.on('flip', (e) => {
+                document.querySelector("#pageInfo").innerText = 
+                    "Strona " + (e.data + 1) + " z " + pageFlip.getPageCount();
+                
+                // Opcjonalnie: ukryj napis po przewróceniu strony, chociaż zniknie sam wraz ze stroną
+            });
+        });
+    </script>
+</body>
+</html>
+    
